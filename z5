@@ -1,0 +1,6 @@
+ssh -i "$HOME\.ssh\vault-test" `
+  -o "CertificateFile=$HOME\.ssh\vault-test-cert.pub" `
+  -o IdentitiesOnly=yes `
+  -o PasswordAuthentication=no `
+  -o KbdInteractiveAuthentication=no `
+  vaulttest@IP_SERVER_TEST

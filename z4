@@ -1,5 +1,0 @@
-vault write -field=signed_key ssh-test/sign/linux-test `
-  "public_key=@$HOME\.ssh\vault-test.pub" `
-  "valid_principals=vaulttest" `
-  "ttl=15m" |
-  Set-Content -Encoding ascii "$HOME\.ssh\vault-test-cert.pub"
