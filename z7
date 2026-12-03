@@ -1,0 +1,36 @@
+vault token lookup -format=json |
+  ConvertFrom-Json |
+  Select-Object -ExpandProperty data |
+  Select-Object display_name, entity_id, policies, identity_policies
+
+vault token capabilities ssh-test/sign/linux-test
+
+ENTITY_ID="INTRODUCI_AICI_ENTITY_ID"
+
+vault read identity/entity/id/$ENTITY_ID
+
+
+vault write identity/group \
+  name="ssh-test-pilot" \
+  type="internal" \
+  policies="ssh-test-client" \
+  member_entity_ids="$ENTITY_ID"
+
+
+
+vault login -method=oidc -no-print role=reader
+
+vault token capabilities ssh-test/sign/linux-test
+
+
+vault write -field=signed_key ssh-test/sign/linux-test `
+  "public_key=@$HOME\.ssh\vault-test.pub" `
+  "valid_principals=vaulttest" `
+  "ttl=15m" |
+  Set-Content -Encoding ascii "$HOME\.ssh\vault-test-cert.pub"
+
+
+ssh-keygen -L -f "$HOME\.ssh\vault-test-cert.pub"
+
+
+ssh -i "$HOME\.ssh\vault-test" vaulttest@IP_SERVER_TEST
