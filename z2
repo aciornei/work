@@ -1,0 +1,11 @@
+install -d -m 700 -o vaulttest -g vaulttest \
+/home/vaulttest/.ssh
+
+printf 'cert-authority,principals="vaulttest",restrict,pty %s\n' \
+"$(cat /etc/ssh/vault-test-ca.pub)" \
+>> /home/vaulttest/.ssh/authorized_keys
+
+chown vaulttest:vaulttest \
+/home/vaulttest/.ssh/authorized_keys
+
+chmod 600 /home/vaulttest/.ssh/authorized_keys
